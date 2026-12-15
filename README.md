@@ -16,3 +16,8 @@ To roll back, drag the previous zip.
 ## Important
 - The original source code (React/TypeScript) was lost on 10 Dec 2026. The app is now edited directly in the compiled file `live/assets/index-*.js`. Always keep every zip here; never delete old ones.
 - Do not deploy only some files – a Netlify drag-and-drop replaces the whole site.
+
+## 2026-12-15 — invoice design
+- Tax invoice print page redesigned: Estatix logo on a deep-teal header, gold accent, shaded Bill-to / Unit / Bank boxes, teal total bar, branded footer.
+- Landowner bills stay plain (no Estatix branding) because they are issued in the landowner's name.
+- Bundle: assets/index-Inv1512.js. Zip: deploys/2026-12-15_invoice-design.zip
