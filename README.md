@@ -21,3 +21,9 @@ To roll back, drag the previous zip.
 - Tax invoice print page redesigned: Estatix logo on a deep-teal header, gold accent, shaded Bill-to / Unit / Bank boxes, teal total bar, branded footer.
 - Landowner bills stay plain (no Estatix branding) because they are issued in the landowner's name.
 - Bundle: assets/index-Inv1512.js. Zip: deploys/2026-12-15_invoice-design.zip
+
+## 2026-12-16 — weekly Pune news
+- New "Pune news" page in the office app (menu + /news route + notification link `news`). Bundle: assets/index-News1612.js. Zip: deploys/2026-12-16_news-page.zip
+- Articles live in Supabase table `news_articles` (public read of published rows). Published via `publish_news_article(...)`, which also notifies all admin/staff (event `weekly_news`).
+- Public page for estatix.io is in website-news/index.html → goes at /news/index.html in the estatix.io deploy.
+- A scheduled task writes and publishes one article every Monday morning.
