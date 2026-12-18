@@ -27,3 +27,10 @@ To roll back, drag the previous zip.
 - Articles live in Supabase table `news_articles` (public read of published rows). Published via `publish_news_article(...)`, which also notifies all admin/staff (event `weekly_news`).
 - Public page for estatix.io is in website-news/index.html → goes at /news/index.html in the estatix.io deploy.
 - A scheduled task writes and publishes one article every Monday morning.
+
+## 2026-12-18 — lead stages, sources and stage reminders
+- Stages: new → contacted → visit_scheduled → site_visit (Visited) → revisit_scheduled → negotiation (Hot) → won (Booked) / lost (with lost_reason). Auto-moves via trigger `lead_stage`.
+- New sources: Hoarding, Digital campaign (+ `source_detail`). Staff can correct the source until the first visit; Walk-in / Channel Partner stay admin-only (`lock_lead_attribution`).
+- Enquiry form: source detail field; "Site visit planned for" when the client hasn't visited. `record_enquiry` has p_source_detail, p_planned_visit.
+- Reminders: `run_lead_stage_alerts()` in run_scheduler — visit today/tomorrow, visit missed, visited-not-called-back, contacted-no-visit, hot lead idle, Monday no-next-step + admin pipeline digest.
+- Bundle: assets/index-Stage1812.js. Zip: deploys/2026-12-18_lead-stages.zip
