@@ -40,3 +40,9 @@ To roll back, drag the previous zip.
 - Bookings (`hakke_units`) carry `lead_id` / `lead_no` (auto-linked by client name on insert, or from leads.unit_id) and `unit_history` ("Cancelled: L-… → Booked: L-…").
 - Alert `unit_rebooked` to admins when a cancelled flat is booked again. Enquiry form shows the Lead ID after saving.
 - Bundle: assets/index-Lead1912.js (includes the 18 Dec lead-stages changes). Zip: deploys/2026-12-19_lead-ids-and-stages.zip
+
+## 2026-12-19 (2) — personal alerts for staff
+- `notify_employee` now starts every staff alert with their name ("Akshata, visit today: …").
+- `unit_rebooked` also goes to the employee handling the new booking.
+- New on-screen pop-up for staff (component MyPop, mounted in the header bell): "Good morning, Akshata 👋 – N things need you today", lists today's unread reminders; Later / Got it.
+- Bundle: assets/index-Pop1912.js (includes lead stages + lead IDs). Zip: deploys/2026-12-19_staff-popup.zip
