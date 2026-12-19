@@ -34,3 +34,9 @@ To roll back, drag the previous zip.
 - Enquiry form: source detail field; "Site visit planned for" when the client hasn't visited. `record_enquiry` has p_source_detail, p_planned_visit.
 - Reminders: `run_lead_stage_alerts()` in run_scheduler — visit today/tomorrow, visit missed, visited-not-called-back, contacted-no-visit, hot lead idle, Monday no-next-step + admin pipeline digest.
 - Bundle: assets/index-Stage1812.js. Zip: deploys/2026-12-18_lead-stages.zip
+
+## 2026-12-19 — lead IDs and flat history
+- Every lead has a permanent `lead_no` (L-00001…, by creation date; sequence `lead_no_seq`, trigger `lead_number`, cannot be edited).
+- Bookings (`hakke_units`) carry `lead_id` / `lead_no` (auto-linked by client name on insert, or from leads.unit_id) and `unit_history` ("Cancelled: L-… → Booked: L-…").
+- Alert `unit_rebooked` to admins when a cancelled flat is booked again. Enquiry form shows the Lead ID after saving.
+- Bundle: assets/index-Lead1912.js (includes the 18 Dec lead-stages changes). Zip: deploys/2026-12-19_lead-ids-and-stages.zip
