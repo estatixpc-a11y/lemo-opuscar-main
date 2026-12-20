@@ -46,3 +46,8 @@ To roll back, drag the previous zip.
 - `unit_rebooked` also goes to the employee handling the new booking.
 - New on-screen pop-up for staff (component MyPop, mounted in the header bell): "Good morning, Akshata 👋 – N things need you today", lists today's unread reminders; Later / Got it.
 - Bundle: assets/index-Pop1912.js (includes lead stages + lead IDs). Zip: deploys/2026-12-19_staff-popup.zip
+
+## 2026-12-20 – private Finance section (deploys/2026-12-20_finance.zip)
+- New static page `/finance` (finance/index.html, app.js, core.js) inside the same deploy; same Supabase login.
+- Bundle `index-Fin2012.js` = `index-Pop1912.js` + a "Finance" menu item shown only when `has_finance_access()` is true, and a `/finance` route that opens the page.
+- Needs the finance migration (allowlist, RLS, private bucket) run first; the SQL is kept privately, not in this repo.
